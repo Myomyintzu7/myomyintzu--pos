@@ -3000,6 +3000,56 @@
         }
       });
     });
-  </script>
+  </script><!-- Myomyintzu POS AI Helper (Local Rule-based) -->
+<div id="mmz-ai-btn" style="position:fixed;right:16px;bottom:16px;z-index:9999;background:#15803d;color:#fff;padding:12px 16px;border-radius:999px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;">AI</div>
+<div id="mmz-ai-box" style="display:none;position:fixed;right:16px;bottom:72px;width:320px;max-width:92vw;z-index:9999;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.28);overflow:hidden;font-family:sans-serif;">
+  <div style="background:#15803d;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+    <strong>MMZ AI Helper</strong>
+    <span id="mmz-ai-close" style="cursor:pointer;padding:0 6px;">✕</span>
+  </div>
+  <div id="mmz-ai-log" style="height:210px;overflow-y:auto;padding:10px;font-size:13px;background:#f8fafc;"></div>
+  <div style="display:flex;border-top:1px solid #e2e8f0;">
+    <input id="mmz-ai-input" placeholder="အရောင်း / Stock / GPS မေးပါ..." style="flex:1;padding:9px;border:none;outline:none;font-size:13px;">
+    <button id="mmz-ai-send" style="background:#15803d;color:#fff;border:none;padding:0 14px;cursor:pointer;">ပို့</button>
+  </div>
+</div>
+<script>
+(() => {
+  const btn = document.getElementById('mmz-ai-btn');
+  const box = document.getElementById('mmz-ai-box');
+  const close = document.getElementById('mmz-ai-close');
+  const log = document.getElementById('mmz-ai-log');
+  const input = document.getElementById('mmz-ai-input');
+  const send = document.getElementById('mmz-ai-send');
+  if (!btn || !box) return;
+  const addMsg = (who, text) => {
+    const d = document.createElement('div');
+    d.style.marginBottom = '8px';
+    d.innerHTML = `<b>${who}:</b> ${text}`;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+  };
+  btn.onclick = () => { box.style.display = box.style.display === 'none' ? 'block' : 'none'; };
+  close.onclick = () => { box.style.display = 'none'; };
+  const reply = (q) => {
+    const s = q.toLowerCase();
+    if (s.includes('gps') || s.includes('location')) return 'GPS စစ်ရန် Chrome Permission ကို Allow ထားပြီး Sales/Check-in မှတ်တမ်းတွင် Coordinate ပါမပါ စစ်ပါ။';
+    if (s.includes('stock') || s.includes('ကုန်')) return 'မနက်ပိုင်း ကုန်တင်အတွက် Items Summary Report မှ Item နှင့် Quantity Purchased ကို အရင်စစ်ပါ။';
+    if (s.includes('profit') || s.includes('စာရင်း')) return 'နေ့စဉ် Cash/Credit Settlement Sheet နှင့် Profit & Loss ကို ညနေပိုင်း တိုက်စစ်ပါ။';
+    return 'လက်ရှိ Local Helper Mode ဖြစ်သည်။ အရောင်း၊ Stock၊ GPS နှင့် Settlement စစ်ချက်များကို မေးနိုင်သည်။';
+  };
+  const run = () => {
+    const q = input.value.trim();
+    if (!q) return;
+    addMsg('ကိုယ်', q);
+    addMsg('AI', reply(q));
+    input.value = '';
+  };
+  send.onclick = run;
+  input.onkeydown = (e) => { if (e.key === 'Enter') run(); };
+  addMsg('AI', 'မင်္ဂလာပါ။ POS စစ်ချက်များ မေးနိုင်ပါသည်။');
+})();
+</script>
+
 </body>
 </html>
