@@ -3112,6 +3112,37 @@
     font-weight: 700 !important;
   }
 </style>
+<!-- MMZ Clean POS Override (Green & White, Netstart-style Compact) -->
+<style>
+  :root {
+    --mmz-green: #15803d;
+    --mmz-green-dark: #166534;
+    --mmz-green-soft: #dcfce7;
+  }
+  body { background: #f4f6f8 !important; color: #1f2937 !important; }
+  /* Top Header & Primary Accents -> Clean Green */
+  header, nav, .bg-\[\#3c8dbc\], .bg-blue-600, .bg-blue-500 {
+    background-color: var(--mmz-green) !important;
+    border-color: var(--mmz-green-dark) !important;
+  }
+  /* Compact Sale Register inputs & spacing */
+  #sales-section select,
+  #sales-section input[type="text"],
+  #sales-section input[type="number"] {
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    font-size: 13px !important;
+    border-radius: 8px !important;
+  }
+  /* Cart receipt look (clean white + subtle border) */
+  .receipt-zigzag { opacity: 0.45; }
+  /* Fix AI Helper "ပို့" button wrapping */
+  #mmz-ai-send {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-weight: 700 !important;
+  }
+</style>
 
 </body>
 </html>
