@@ -3143,6 +3143,178 @@
     font-weight: 700 !important;
   }
 </style>
+<!-- MMZ Sale Register Clean Meta Override (Hide Counter/Salesperson/Tier box + Sync Auth & Branch) -->
+<style>
+  .mmz-hidden-sale-meta { display: none !important; }
+</style>
+<script>
+(function () {
+  function getCurrentUserName() {
+    // Try common auth/session keys first, then fallback to header badge text
+    const keys = ['mmz_user', 'currentUser', 'auth_user', 'user'];
+    for (const k of keys) {
+      try {
+        const raw = localStorage.getItem(k) || sessionStorage.getItem(k);
+        if (!raw) continue;
+        if (raw.startsWith('{')) {
+          const obj = JSON.parse(raw);
+          const name = obj.name || obj.full_name || obj.username || obj.shortName || obj.email;
+          if (name) return String(name).trim();
+        } else if (raw.trim()) {
+          return raw.trim();
+        }
+      } catch (_) {}
+    }
+    const badge = document.querySelector('header .rounded-full, nav .rounded-full, [data-user-name]');
+    const text = badge ? badge.textContent.trim() : '';
+    return text || 'Admin';
+  }
+
+  function getSelectedBranch() {
+    const locSelect = document.querySelector('header select, nav select, #branch-select, #location-select');
+    if (locSelect && locSelect.value) return locSelect.value;
+    const locBtn = document.querySelector('header button, nav button');
+    return locBtn ? locBtn.textContent.trim() : '';
+  }
+
+  function syncSaleMeta() {
+    const userName = getCurrentUserName();
+    const branchVal = getSelectedBranch();
+    const selects = Array.from(document.querySelectorAll('select'));
+
+    const counterSel = selects.find(s => /counter|register|warehouse/i.test(s.outerHTML + (s.parentElement?.innerText || '')));
+    const salesSel   = selects.find(s => /salesperson|sales\s*person|ဝန်ထမ်း/i.test(s.outerHTML + (s.parentElement?.innerText || '')));
+    const tierSel    = selects.find(s => /pricing\s*tier|price\s*tier|ဈေးနှုန်း/i.test(s.outerHTML + (s.parentElement?.innerText || '')));
+
+    [counterSel, salesSel, tierSel].forEach(sel => {
+      if (!sel) return;
+      const box = sel.closest('.card, .bg-white, [class*="rounded-xl"], [class*="rounded-lg"], form > div, section > div') || sel.parentElement;
+      if (box && !box.querySelector('input[placeholder*="barcode" i], table')) {
+        box.classList.add('mmz-hidden-sale-meta');
+      }
+    });
+
+    if (salesSel) {
+      const match = Array.from(salesSel.options).find(o =>
+        o.text.toLowerCase().includes(userName.toLowerCase()) || o.value.toLowerCase().includes(userName.toLowerCase())
+      );
+      if (match) {
+        salesSel.value = match.value;
+      } else {
+        const opt = document.createElement('option');
+        opt.value = userName;
+        opt.textContent = userName;
+        salesSel.appendChild(opt);
+        salesSel.value = userName;
+      }
+      salesSel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    if (counterSel && branchVal) {
+      const match = Array.from(counterSel.options).find(o =>
+        o.text.toLowerCase().includes(branchVal.toLowerCase())
+      );
+      if (match) {
+        counterSel.value = match.value;
+        counterSel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+  }
+
+  const observer = new MutationObserver(() => syncSaleMeta());
+  document.addEventListener('DOMContentLoaded', () => {
+    syncSaleMeta();
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+  window.addEventListener('load', syncSaleMeta);
+})();
+</script>
+<!-- MMZ Sale Register Clean Meta Override (Hide Counter/Salesperson/Tier box + Sync Auth & Branch) -->
+<style>
+  .mmz-hidden-sale-meta { display: none !important; }
+</style>
+<script>
+(function () {
+  function getCurrentUserName() {
+    // Try common auth/session keys first, then fallback to header badge text
+    const keys = ['mmz_user', 'currentUser', 'auth_user', 'user'];
+    for (const k of keys) {
+      try {
+        const raw = localStorage.getItem(k) || sessionStorage.getItem(k);
+        if (!raw) continue;
+        if (raw.startsWith('{')) {
+          const obj = JSON.parse(raw);
+          const name = obj.name || obj.full_name || obj.username || obj.shortName || obj.email;
+          if (name) return String(name).trim();
+        } else if (raw.trim()) {
+          return raw.trim();
+        }
+      } catch (_) {}
+    }
+    const badge = document.querySelector('header .rounded-full, nav .rounded-full, [data-user-name]');
+    const text = badge ? badge.textContent.trim() : '';
+    return text || 'Admin';
+  }
+
+  function getSelectedBranch() {
+    const locSelect = document.querySelector('header select, nav select, #branch-select, #location-select');
+    if (locSelect && locSelect.value) return locSelect.value;
+    const locBtn = document.querySelector('header button, nav button');
+    return locBtn ? locBtn.textContent.trim() : '';
+  }
+
+  function syncSaleMeta() {
+    const userName = getCurrentUserName();
+    const branchVal = getSelectedBranch();
+    const selects = Array.from(document.querySelectorAll('select'));
+
+    const counterSel = selects.find(s => /counter|register|warehouse/i.test(s.outerHTML + (s.parentElement?.innerText || '')));
+    const salesSel   = selects.find(s => /salesperson|sales\s*person|ဝန်ထမ်း/i.test(s.outerHTML + (s.parentElement?.innerText || '')));
+    const tierSel    = selects.find(s => /pricing\s*tier|price\s*tier|ဈေးနှုန်း/i.test(s.outerHTML + (s.parentElement?.innerText || '')));
+
+    [counterSel, salesSel, tierSel].forEach(sel => {
+      if (!sel) return;
+      const box = sel.closest('.card, .bg-white, [class*="rounded-xl"], [class*="rounded-lg"], form > div, section > div') || sel.parentElement;
+      if (box && !box.querySelector('input[placeholder*="barcode" i], table')) {
+        box.classList.add('mmz-hidden-sale-meta');
+      }
+    });
+
+    if (salesSel) {
+      const match = Array.from(salesSel.options).find(o =>
+        o.text.toLowerCase().includes(userName.toLowerCase()) || o.value.toLowerCase().includes(userName.toLowerCase())
+      );
+      if (match) {
+        salesSel.value = match.value;
+      } else {
+        const opt = document.createElement('option');
+        opt.value = userName;
+        opt.textContent = userName;
+        salesSel.appendChild(opt);
+        salesSel.value = userName;
+      }
+      salesSel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    if (counterSel && branchVal) {
+      const match = Array.from(counterSel.options).find(o =>
+        o.text.toLowerCase().includes(branchVal.toLowerCase())
+      );
+      if (match) {
+        counterSel.value = match.value;
+        counterSel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+  }
+
+  const observer = new MutationObserver(() => syncSaleMeta());
+  document.addEventListener('DOMContentLoaded', () => {
+    syncSaleMeta();
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+  window.addEventListener('load', syncSaleMeta);
+})();
+</script>
 
 </body>
 </html>
